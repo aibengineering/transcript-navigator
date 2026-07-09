@@ -1,4 +1,4 @@
-# Parakeet TDT Transcriber
+# Transcript Navigator
 
 Local transcription workflow for long videos using NVIDIA Parakeet-TDT through NeMo, plus a browser UI for navigating the transcript, source video, tagged sections, and quick clip-export commands.
 
