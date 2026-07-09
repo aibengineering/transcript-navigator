@@ -303,8 +303,11 @@ function buildFfmpegCommand() {
   const outName = `${base}.mp4`;
   const clipDir = ".\\outputs\\clips";
   const lines = [
-    `$uv = if (Test-Path '.\\bin\\uv.exe') { '.\\bin\\uv.exe' } else { 'uv' }`,
-    `$ffmpeg = (& $uv run --managed-python --python 3.12 python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())").Trim()`,
+    `$ffmpeg = $env:FFMPEG`,
+    `if (-not $ffmpeg) { $cmd = Get-Command ffmpeg -ErrorAction SilentlyContinue; if ($cmd) { $ffmpeg = $cmd.Source } }`,
+    `if (-not $ffmpeg) { $ffmpeg = Get-ChildItem -Path '.\\.venv' -Recurse -File -Filter 'ffmpeg*' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }`,
+    `if (-not $ffmpeg) { $uv = if (Test-Path '.\\bin\\uv.exe') { '.\\bin\\uv.exe' } else { 'uv' }; $ffmpeg = (& $uv run --no-sync --managed-python --python 3.12 python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())").Trim() }`,
+    `if (-not (Test-Path $ffmpeg)) { throw "ffmpeg was not found. Run 'uv sync' once, install ffmpeg, or set FFMPEG in your environment." }`,
     `$clipDir = ${psQuote(clipDir)}`,
     "New-Item -ItemType Directory -Force -Path $clipDir | Out-Null",
   ];
