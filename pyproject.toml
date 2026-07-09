@@ -1,0 +1,13 @@
+[project]
+name = "parakeet-tdt-transcriber"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "imageio-ffmpeg>=0.6.0",
+    "nemo-toolkit[asr]>=2.4.0",
+    "torch>=2.7.0",
+    "torchaudio>=2.7.0",
+]
+
+[tool.uv]
+python-preference = "managed"

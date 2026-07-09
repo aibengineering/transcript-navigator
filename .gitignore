@@ -1,0 +1,26 @@
+# Python / uv
+.venv/
+.uv-python/
+python/
+bin/
+__pycache__/
+*.py[cod]
+uv.lock
+
+# Local media and generated artifacts
+inputs/
+videos/
+audio/
+outputs/
+logs/
+.clip_tools/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep optional local environment files private
+.env
+.env.*

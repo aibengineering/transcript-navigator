@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stream Transcript — Sections</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <p class="eyebrow">Parakeet TDT</p>
+        <h1 id="stream-title">Loading…</h1>
+        <p class="meta" id="stream-meta"></p>
+        <p class="desc" id="stream-desc"></p>
+      </header>
+
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search transcript…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <nav class="section-nav" id="section-nav" aria-label="Sections">
+        <!-- filled by app.js -->
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="player-panel" id="player-panel" hidden>
+        <div class="player-frame">
+          <video id="player" controls playsinline preload="metadata"></video>
+          <div class="player-fallback" id="player-fallback" hidden>
+            <p>Video files not available on this machine.</p>
+            <p class="hint">Put media in <code>inputs/</code> or <code>videos/</code>, pass <code>--media-dir</code>, or set paths in the media map.</p>
+          </div>
+        </div>
+        <div class="player-bar">
+          <div class="player-status">
+            <span class="pill" id="part-label">Part —</span>
+            <span class="clock" id="combined-clock">00:00:00</span>
+            <span class="muted" id="part-clock"></span>
+          </div>
+          <div class="player-controls">
+            <label class="check">
+              <input type="checkbox" id="follow-transcript" checked />
+              Follow transcript
+            </label>
+            <label class="check">
+              <input type="checkbox" id="autoplay-seek" checked />
+              Play on seek
+            </label>
+          </div>
+        </div>
+        <div class="clip-panel" id="clip-panel">
+          <div class="clip-header">
+            <div>
+              <h2>Clip builder</h2>
+              <p id="clip-status">Mark an in point and out point from the transcript.</p>
+            </div>
+            <button type="button" class="ghost" id="clear-clip">Clear</button>
+          </div>
+          <div class="clip-times">
+            <button type="button" class="mark" id="mark-in">In <span id="clip-in">--:--:--</span></button>
+            <button type="button" class="mark" id="mark-out">Out <span id="clip-out">--:--:--</span></button>
+          </div>
+          <textarea id="ffmpeg-command" class="command-box" spellcheck="false" readonly></textarea>
+          <button type="button" class="copy-command" id="copy-ffmpeg" disabled>Copy ffmpeg command</button>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button type="button" class="ghost" id="toggle-sidebar" title="Toggle sections">☰ Sections</button>
+        <div class="active-section" id="active-section-label">All sections</div>
+        <div class="toolbar-actions">
+          <label class="check">
+            <input type="checkbox" id="show-timestamps" checked />
+            Timestamps
+          </label>
+          <button type="button" class="ghost" id="clear-filter" hidden>Show all</button>
+        </div>
+      </div>
+
+      <div class="transcript" id="transcript" role="log" aria-live="polite">
+        <p class="loading">Loading transcript…</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
