@@ -1,6 +1,7 @@
 $ErrorActionPreference = "Stop"
 
-$Project = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Project = Split-Path -Parent $ScriptDir
 $LocalUv = Join-Path $Project "bin\uv.exe"
 $Uv = if (Test-Path $LocalUv) { $LocalUv } else { "uv" }
 $SharedPython = Join-Path $Project ".uv-python"
@@ -10,4 +11,4 @@ $env:UV_MANAGED_PYTHON = "1"
 $env:PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True"
 
 Set-Location $Project
-& $Uv run --managed-python --python 3.12 python transcribe_parakeet.py @args
+& $Uv run --managed-python --python 3.12 python src\transcribe_parakeet.py @args

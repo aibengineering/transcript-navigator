@@ -22,12 +22,12 @@ This project was built and tested on Windows. The scripts and paths have been ma
 
 Tracked source files:
 
-- `transcribe_parakeet.py`: transcribes one or more media files.
-- `combine_parts.py`: combines multiple transcript outputs into a single timeline.
-- `serve_ui.py`: local HTTP server for the transcript/video UI.
+- `src/transcribe_parakeet.py`: transcribes one or more media files.
+- `src/combine_parts.py`: combines multiple transcript outputs into a single timeline.
+- `src/serve_ui.py`: local HTTP server for the transcript/video UI.
 - `web/`: static UI files.
-- `run_transcribe.ps1` / `serve_ui.ps1`: Windows helpers.
-- `run_transcribe.sh` / `serve_ui.sh`: macOS/Linux helpers.
+- `scripts/run_transcribe.ps1` / `scripts/serve_ui.ps1`: Windows helpers.
+- `scripts/run_transcribe.sh` / `scripts/serve_ui.sh`: macOS/Linux helpers.
 
 Generated/local files are intentionally ignored by Git:
 
@@ -75,19 +75,19 @@ The UI only streams video from known media directories or paths explicitly liste
 Windows PowerShell:
 
 ```powershell
-.\run_transcribe.ps1 .\inputs\part-1.mp4 .\inputs\part-2.mp4
+.\scripts\run_transcribe.ps1 .\inputs\part-1.mp4 .\inputs\part-2.mp4
 ```
 
 macOS/Linux:
 
 ```bash
-./run_transcribe.sh ./inputs/part-1.mp4 ./inputs/part-2.mp4
+./scripts/run_transcribe.sh ./inputs/part-1.mp4 ./inputs/part-2.mp4
 ```
 
 Direct `uv` form:
 
 ```bash
-uv run --managed-python --python 3.12 python transcribe_parakeet.py ./inputs/part-1.mp4 ./inputs/part-2.mp4
+uv run --managed-python --python 3.12 python src/transcribe_parakeet.py ./inputs/part-1.mp4 ./inputs/part-2.mp4
 ```
 
 Outputs are written under `outputs/` using each source filename stem:
@@ -119,7 +119,7 @@ Useful flags:
 If your recording spans multiple source files, combine their transcript outputs into one continuous timeline:
 
 ```bash
-uv run --managed-python --python 3.12 python combine_parts.py ./inputs/part-1.mp4 ./inputs/part-2.mp4 --output-stem stream_combined --title "My Stream"
+uv run --managed-python --python 3.12 python src/combine_parts.py ./inputs/part-1.mp4 ./inputs/part-2.mp4 --output-stem stream_combined --title "My Stream"
 ```
 
 This writes:
@@ -214,19 +214,19 @@ The UI is not a static file you open directly. Run the local server so it can se
 Windows:
 
 ```powershell
-.\serve_ui.ps1
+.\scripts\serve_ui.ps1
 ```
 
 macOS/Linux:
 
 ```bash
-./serve_ui.sh
+./scripts/serve_ui.sh
 ```
 
 Direct `uv` form:
 
 ```bash
-uv run --managed-python --python 3.12 python serve_ui.py --host 127.0.0.1 --port 8765 --output-stem stream_combined --media-dir ./inputs
+uv run --managed-python --python 3.12 python src/serve_ui.py --host 127.0.0.1 --port 8765 --output-stem stream_combined --media-dir ./inputs
 ```
 
 Then open:

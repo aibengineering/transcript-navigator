@@ -1,8 +1,8 @@
 """Serve the stream transcript web UI with sections, segments, and source video.
 
 Usage:
-  .\\bin\\uv.exe run --managed-python --python 3.12 python serve_ui.py
-  .\\bin\\uv.exe run --managed-python --python 3.12 python serve_ui.py --port 8765
+  .\\bin\\uv.exe run --managed-python --python 3.12 python src\\serve_ui.py
+  .\\bin\\uv.exe run --managed-python --python 3.12 python src\\serve_ui.py --port 8765
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # project root (this file lives in src/)
 WEB = ROOT / "web"
 OUTPUTS = ROOT / "outputs"
 AUDIO = ROOT / "audio"
